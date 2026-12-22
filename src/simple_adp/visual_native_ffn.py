@@ -321,6 +321,9 @@ def build_visual_composite(spec, hidden_widths):
     from .visual_multistage_schedule import ScheduledMultistageSpec, VisualMultistageScheduled
     from .visual_source_convnext import SourceConvNeXtSpec, VisualSourceConvNeXtFFN
     from .visual_source_vit import SourceViTSpec, VisualSourceViTFFN
+    from .visual_cnn_fcn import CNNFCNSpec, ImageCNNFCN
+    if isinstance(spec, CNNFCNSpec):
+        return ImageCNNFCN(spec, tuple(hidden_widths))
     if isinstance(spec, SourceViTSpec):
         return VisualSourceViTFFN(spec, tuple(hidden_widths))
     if isinstance(spec, SourceConvNeXtSpec):
@@ -348,6 +351,9 @@ def restore_visual_composite(snapshot: dict[str, object]):
     from .visual_multistage_schedule import VisualMultistageScheduled
     from .visual_source_convnext import VisualSourceConvNeXtFFN
     from .visual_source_vit import VisualSourceViTFFN
+    from .visual_cnn_fcn import ImageCNNFCN
+    if snapshot.get("kind") == ImageCNNFCN.SNAPSHOT_KIND:
+        return ImageCNNFCN.from_snapshot(snapshot)
     if snapshot.get("kind") == VisualSourceViTFFN.SNAPSHOT_KIND:
         return VisualSourceViTFFN.from_snapshot(snapshot)
     if snapshot.get("kind") == VisualSourceConvNeXtFFN.SNAPSHOT_KIND:

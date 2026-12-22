@@ -1124,3 +1124,6 @@ or scientifically validated** pending the matching focused
 regression and real-image workflow results. Earlier
 19,404-pass full-repository evidence predates this
 opt-in addition.
+
+## CNN(1-5) -> FCN family (2026-12-22)
+No evidence yet. `tests/test_visual_cnn_fcn.py` was written but has not been run.

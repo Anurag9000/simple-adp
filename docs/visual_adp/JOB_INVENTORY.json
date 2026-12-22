@@ -228,6 +228,13 @@
         "source_faithful_architecture_claim": false,
         "multi_seed_scientific_benchmark": false
       }
+    },
+    {
+      "id": "CNNFCN",
+      "central_runner_jobs": "43 per seed/split/repeat by the same route construction as V02 (22 native plus 21 variance counterparts); additive to the 817 above; gated by SIMPLE_ADP_ENABLE_CNN_FCN=1; count not yet verified by a planner run",
+      "implementation": "trainable CNN (1-5 blocks, depth picked on validation loss) feeding an ADP-grown FCN; implemented, not executed",
+      "scientifically_executed": false,
+      "real_data_smoke_executed": false
     }
   ],
   "last_verified_visual_sha": "0ec34b7324a7b60a01dec70be45065298f229ae2",

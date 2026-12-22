@@ -14,8 +14,8 @@ def test_planner_and_auditor_share_one_capability_set():
 
 
 def test_every_registered_builtin_is_classified_without_aliases():
-    assert len(ADAPTER_CAPABILITIES) == 22
-    assert len(VISION_ADAPTERS) == 21
+    assert len(ADAPTER_CAPABILITIES) == 23
+    assert len(VISION_ADAPTERS) == 22
     assert SHADOW_VARIANCE_ADAPTERS == frozenset(ADAPTER_CAPABILITIES)
     assert "simple_adp" not in VISION_ADAPTERS
     assert ADAPTER_CAPABILITIES["simple_adp"].data_modality == "tabular"
@@ -62,6 +62,7 @@ def test_registered_optional_vision_and_source_adapters_match_shared_capabilitie
     monkeypatch.setenv("SIMPLE_ADP_ENABLE_VISION", "1")
     monkeypatch.setenv("SIMPLE_ADP_ENABLE_V03_SOURCE", "1")
     monkeypatch.setenv("SIMPLE_ADP_ENABLE_V04_SOURCE", "1")
+    monkeypatch.setenv("SIMPLE_ADP_ENABLE_CNN_FCN", "1")
     datasets, models = plugins.load_registries()
     assert "vision" in datasets.providers
     assert set(models.adapters) == set(ADAPTER_CAPABILITIES)

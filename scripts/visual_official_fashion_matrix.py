@@ -35,6 +35,9 @@ CONTROL_ADAPTERS = (
     "vision_v08_late", "vision_v08_schedule", "vision_v09_bank0",
     "vision_v09_bank1", "vision_v09_bank2", "vision_v10", "vision_v11",
 )
+# Additive CNN(1-5) -> FCN family joins only when its own gate is set.
+if os.environ.get("SIMPLE_ADP_ENABLE_CNN_FCN") == "1":
+    CONTROL_ADAPTERS += ("vision_cnn_fcn",)
 
 
 def _save(path: Path, payload: dict[str, object]) -> None:

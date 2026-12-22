@@ -1131,3 +1131,10 @@ Adam/AdamW work is **not counted**. Comparing the ratio of
 these partial forward MACs is stronger than comparing
 optimizer steps alone, but cannot establish equal
 full-training FLOPs or wall-clock parity.
+
+## CNN(1-5) -> FCN family
+Module `src/simple_adp/visual_cnn_fcn.py`; adapter `vision_cnn_fcn`; route
+labels `CNNFCN:<method>[@profile]`. Enable with `SIMPLE_ADP_ENABLE_VISION=1`
+and `SIMPLE_ADP_ENABLE_CNN_FCN=1`, or run `scripts/run_cnn_fcn_adp_suite.sh`.
+`scripts/visual_official_fashion_matrix.py` includes it when the same gate is
+set. Unlike V02-V11, the image backbone is trainable.

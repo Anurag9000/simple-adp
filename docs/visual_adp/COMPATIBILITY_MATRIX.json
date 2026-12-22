@@ -106,6 +106,14 @@
       "criterion": "loss / native shadow-BGD variance-stagnation counterparts (pending CI)",
       "status": "selected synthetic CPU CI verified (315 tests) including native inner-MLP growth, signed resume and worker",
       "reason": "Tiny frozen-from-scratch complex FFT/IFFT GFNet control; no pretrained source weights, real dataset benchmark or CUDA validation."
+    },
+    {
+      "architecture": "CNNFCN",
+      "methods": "all 14 canonical IDs; eight generic methods in faithful and corrected profiles",
+      "site": "cnnfcn:head",
+      "criterion": "loss and matched shadow-BGD variance-stagnation counterparts",
+      "status": "implemented, not executed or CI verified",
+      "reason": "Trainable CNN plus ADP-grown FCN; CNN architecture fixed after validation-only depth selection. No runtime or scientific evidence."
     }
   ]
 }

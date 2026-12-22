@@ -77,3 +77,10 @@ simple-adp-suite --set 'scheduler="pressure_aware"' --dataset-suites cc18,tabzil
 Use `--dry-run` to persist and inspect the route/split manifest without starting workers. The exact task contracts, implementation sequence, source transformations, eligibility checks, design decisions, and exclusions are documented in [`docs/SUPERVISED_TASKS_IMPLEMENTATION_PLAN.md`](docs/SUPERVISED_TASKS_IMPLEMENTATION_PLAN.md). A task adapter or framing helper alone does not mean its named source dataset has been enabled; the default experiment catalog should include only providers with an artifact loader and deterministic split tests.
 
 Pass `checkpoint_path` to `fit` to write resumable stage state. `save(path)` writes a fitted estimator artifact for prediction, and `TabularADP.load(path)` restores that artifact. The stage trainer accepts an interrupted stage's `resume_state` together with its matching architecture and data tensors.
+
+## CNN -> FCN ADP for images
+
+An additional vision family: a trainable CNN (1-5 layers, chosen on validation
+data once per dataset) feeds an FCN that any registered ADP method grows. Run it
+with `scripts/run_cnn_fcn_adp_suite.sh`. See
+[`docs/visual_adp/ARCHITECTURE_CONTRACT.md`](docs/visual_adp/ARCHITECTURE_CONTRACT.md).

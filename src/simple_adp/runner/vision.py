@@ -26,6 +26,7 @@ from ..visual_metrics import visual_calibration_metrics
 from ..visual_memory import visual_model_tensor_payload
 from ..visual_resources import visual_process_resource_snapshot, visual_fit_resource_window
 from ..visual_inner import ResidualAdapterSpec
+from ..visual_cnn_fcn import CNNFCNSpec, select_cnn_depth
 from ..visual_native_ffn import NativeFFNSpec
 from ..visual_mixer import MixerSpec
 from ..visual_multistage import MultistageSpec
@@ -366,7 +367,22 @@ class VisionInnerModelAdapter:
             "init_width": route.init_width or settings.init_width,
             "init_depth": route.init_depth or settings.init_depth,
         })
-        if self.family == "V02":
+        depth_selection = None
+        if self.family == "CNNFCN":
+            classes = int(np.unique(train_y).size)
+            depth_selection = select_cnn_depth(
+                input_channels=int(train_x.shape[1]), classes=classes,
+                image_height=int(train_x.shape[2]), image_width=int(train_x.shape[3]),
+                train_x=train_x, train_y=train_y, valid_x=valid_x, valid_y=valid_y,
+                settings=actual,
+                cache_dir=os.environ.get("SIMPLE_ADP_CNN_DEPTH_CACHE", "data/cnn_depth_cache"),
+            )
+            spec = CNNFCNSpec(
+                input_channels=int(train_x.shape[1]), classes=classes,
+                image_height=int(train_x.shape[2]), image_width=int(train_x.shape[3]),
+                conv_layers=int(depth_selection["selected_conv_layers"]),
+            )
+        elif self.family == "V02":
             spec = ResidualAdapterSpec(
                 input_channels=int(train_x.shape[1]), backbone_channels=4, local_dim=4,
                 classes=int(np.unique(train_y).size),
@@ -427,6 +443,8 @@ class VisionInnerModelAdapter:
         else:
             raise ValueError("unknown native image FFN architecture family")
         architecture_label = {
+            "CNNFCN": ("CNNFCN:trainable-cnn"
+                       + str(getattr(spec, "conv_layers", 0)) + "-fcn"),
             "V02": "V02:toy-frozen-residual-adapter",
             "V03": "V03:tiny-vit-ffn-frozen-random",
             "V04": "V04:tiny-convnext-ffn-frozen-random",
@@ -520,6 +538,7 @@ class VisionInnerModelAdapter:
             "artifact_path": artifact,
             "growth_site": spec.site_id,
             "architecture_id": architecture_label,
+            **({"cnn_depth_selection": depth_selection} if depth_selection else {}),
             "frozen_sha256": search.model_.frozen_state_sha256(),
             "parameter_accounting": visual_parameter_accounting(
                 search.model_, search.model_.growth_targets,
@@ -625,3 +644,15 @@ class VisionMultistageScheduleAdapter(VisionInnerModelAdapter):
 
     family = "V08-schedule"
     name = "vision_v08_schedule"
+
+
+
+class VisionCNNFCNModelAdapter(VisionInnerModelAdapter):
+    """Trainable CNN(1-5) -> FCN; every native ADP method grows the FCN only.
+
+    Separate identity from V01-V11. CNN depth is selected once per data/split
+    on validation loss and reused by all methods.
+    """
+
+    family = "CNNFCN"
+    name = "vision_cnn_fcn"

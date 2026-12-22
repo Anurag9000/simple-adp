@@ -297,3 +297,17 @@ bilinear resize, including grayscale channel repeat. These tests use a
 random original torchvision checkpoint. A separate network-enabled
 published-pretrained experiment is the only permitted basis for actual
 pretrained source claims.
+
+## CNN(1-5) -> FCN family (additive; does not replace V01-V11)
+Image -> 1 to 5 trainable blocks (3x3 conv, BatchNorm, ReLU, 2x2 max-pool while
+the map is at least 2 px), channels 32/64/128/256/256 -> 4x4 adaptive average
+pool -> flatten -> FCN. ADP grows only the FCN hidden widths/depth; the CNN
+weights train but its architecture is fixed. All registered method IDs and both
+generic profiles are routed. CNN depth is selected once per data/split by
+validation loss with a one-layer, 64-unit probe FCN (seed 0, ties shallower)
+and reused by every method; test data is not used. Code:
+`src/simple_adp/visual_cnn_fcn.py`. Gate: `SIMPLE_ADP_ENABLE_CNN_FCN=1` with
+`SIMPLE_ADP_ENABLE_VISION=1`. Suite: `scripts/run_cnn_fcn_adp_suite.sh`.
+Depth choices are cached in `SIMPLE_ADP_CNN_DEPTH_CACHE`
+(default `data/cnn_depth_cache`). The depth probe is not covered by the model
+payload cap or the training-budget ledger.

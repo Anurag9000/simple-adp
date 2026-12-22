@@ -759,3 +759,10 @@ corrected generic methods. Evidence remains pending CI.
 | Per-stage signed native search forward-work timeline | implementation and exact-restart/D1 regression tests committed, verification pending | `VisualResidualSearch(track_training_forward_macs=True)` persists stage totals and aggregate across initial, growth and D1 warmups; signature unchanged when disabled; old unmeasured resumes never counted as zero |
 | Original worker paired actual-forward-work audit | implementation and strict provenance tests committed, official-image CI pending | `visual_training_work_audit.py` checks original dataset/split/seed/site, aggregate-stage closure and optimizer-step equality; reports growth/fixed *partial forward* MAC ratios, V01 unknown, full-training FLOP equivalence null |
 | Official opt-in training-forward work experiment | code complete, 38-worker official Fashion-MNIST run pending | `.github/workflows/visual-official-forward-work.yml`; `--step-balanced --observe-training-forwards`; archives original signed result.json, staged measured work and metrics; not a full-dataset/matched-FLOP science result |
+
+## CNN(1-5) -> FCN ADP family (2026-12-22)
+Status: implemented, NOT executed. No tests, smoke run or training have been run
+for this family, and no result or performance claim exists. Added:
+`visual_cnn_fcn.py`, the `vision_cnn_fcn` runner adapter,
+`scripts/run_cnn_fcn_adp_suite.sh`, `tests/test_visual_cnn_fcn.py`.
+Built-in capability count changed from 22 to 23.

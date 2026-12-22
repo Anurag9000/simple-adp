@@ -59,6 +59,10 @@ def load_registries() -> tuple[DatasetRegistry, ModelRegistry]:
         models.register(VisionMultistageScheduleAdapter())
         for member in range(3):
             models.register(VisionAdapterBankModelAdapter(member))
+        # Additive CNN(1-5) -> FCN family, behind its own gate.
+        if os.environ.get("SIMPLE_ADP_ENABLE_CNN_FCN") == "1":
+            from .vision import VisionCNNFCNModelAdapter
+            models.register(VisionCNNFCNModelAdapter())
         # Independent explicit gate; never change the existing 817 toy jobs.
         if os.environ.get("SIMPLE_ADP_ENABLE_V04_SOURCE") == "1":
             from .vision_source import VisionSourceConvNeXtModelAdapter

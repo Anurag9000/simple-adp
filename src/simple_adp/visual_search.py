@@ -33,6 +33,7 @@ from .visual_memory import (
     forecast_visual_growth_payload_bytes,
 )
 from .visual_inner import ResidualAdapterSpec, VisualResidualAdapter
+from .visual_cnn_fcn import CNNFCNSpec
 from .visual_native_ffn import NativeFFNSpec, VisualNativeFFN, build_visual_composite, restore_visual_composite
 from .visual_mixer import MixerSpec
 from .visual_multistage import MultistageSpec
@@ -184,6 +185,8 @@ class VisualResidualSearch:
         })
 
     def _search_kind(self) -> str:
+        if isinstance(self.spec, CNNFCNSpec):
+            return "visual-cnn-fcn-search-v1"
         if isinstance(self.spec, ResidualAdapterSpec):
             return "visual-residual-search-v02"
         if isinstance(self.spec, MultistageSpec):

@@ -42,6 +42,7 @@ _BUILTIN_CAPABILITIES = (
     AdapterGrowthCapability("vision_v09_bank0", "vision", True, True),
     AdapterGrowthCapability("vision_v09_bank1", "vision", True, True),
     AdapterGrowthCapability("vision_v09_bank2", "vision", True, True),
+    AdapterGrowthCapability("vision_cnn_fcn", "vision", True, True),
     AdapterGrowthCapability("vision_v04_source", "vision", True, True, True),
     AdapterGrowthCapability("vision_v03_source", "vision", True, True, True),
 )

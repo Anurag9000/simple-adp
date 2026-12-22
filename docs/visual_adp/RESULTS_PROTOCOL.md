@@ -617,3 +617,9 @@ The new official Fashion command
 exercises 19 fixed/ADP pairs and retains their raw
 `result.json` artifacts. New workflow:
 `.github/workflows/visual-official-forward-work.yml`.
+
+## CNN(1-5) -> FCN family
+Report these jobs separately from V01-V11: the CNN trains, so parameter and
+work counts are not comparable with frozen-backbone families. Record the
+selected CNN depth and the per-depth validation losses (`cnn_depth_selection`
+in each result). The depth probe's training cost is not in the job's budget.
