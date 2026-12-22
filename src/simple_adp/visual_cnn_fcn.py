@@ -35,6 +35,16 @@ POOLED_SIZE = 4
 PROBE_WIDTHS = (64,)
 
 
+class _BatchNorm2d(nn.BatchNorm2d):
+    """BatchNorm2d that survives a one-sample training batch on a 1x1 map."""
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if self.training and x.shape[0] * x.shape[2] * x.shape[3] == 1:
+            return nn.functional.batch_norm(
+                x, self.running_mean, self.running_var, self.weight, self.bias, False, 0.0, self.eps)
+        return super().forward(x)
+
+
 @dataclass(frozen=True)
 class CNNFCNSpec:
     input_channels: int
@@ -72,7 +82,7 @@ class ImageCNNFCN(VisualResidualAdapter):
             for out_channels in CHANNELS[: spec.conv_layers]:
                 layers += [
                     nn.Conv2d(in_channels, out_channels, 3, padding=1),
-                    nn.BatchNorm2d(out_channels),
+                    _BatchNorm2d(out_channels),
                     nn.ReLU(),
                 ]
                 if min(height, width) >= 2:

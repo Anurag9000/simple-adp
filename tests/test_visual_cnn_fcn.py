@@ -65,3 +65,10 @@ def test_every_registered_method_runs_on_cnn_fcn(model_id):
     )
     search.fit(train_x, train_y, validation_data=(valid_x, valid_y))
     assert search.predict(valid_x).shape == (8,)
+
+
+def test_five_layer_model_trains_on_a_single_sample_batch():
+    from simple_adp.visual_cnn_fcn import CNNFCNSpec, ImageCNNFCN
+
+    model = ImageCNNFCN(CNNFCNSpec(1, 2, 28, 28, 5)).train()
+    model(torch.rand(1, 1, 28, 28)).sum().backward()
