@@ -195,7 +195,7 @@ class StageTrainer:
                     best_shadow_state = copy.deepcopy(
                         resume_state["best_shadow_bgd_variance"]
                     )
-                generator.set_state(resume_state["generator_state"])  # type: ignore[arg-type]
+                generator.set_state(resume_state["generator_state"].cpu())  # type: ignore[arg-type]
                 rng_state = resume_state.get("rng_state")
                 if not isinstance(rng_state, dict) or not all(
                     key in rng_state for key in ("python", "numpy", "torch")

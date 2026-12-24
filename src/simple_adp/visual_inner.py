@@ -238,7 +238,7 @@ class VisualResidualAdapter(nn.Module):
         try:
             model = cls(spec, tuple(int(x) for x in payload["hidden_widths"]))
         finally:
-            torch.set_rng_state(saved_rng)
+            torch.set_rng_state(saved_rng.cpu())
         model.load_state_dict(payload["state_dict"], strict=True)
         model._width_cursor = int(payload.get("cursor", 0))
         model._birth_generation = int(payload.get("generation", 0))

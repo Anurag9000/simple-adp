@@ -120,4 +120,4 @@ def from_snapshot_preserving_rng(snapshot: dict[str, object]) -> TabularMLP:
     try:
         return TabularMLP.from_snapshot(snapshot)
     finally:
-        torch.set_rng_state(state)
+        torch.set_rng_state(state.cpu())

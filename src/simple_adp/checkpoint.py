@@ -45,10 +45,10 @@ def capture_rng_state() -> dict[str, object]:
 def restore_rng_state(state: dict[str, object]) -> None:
     random.setstate(state["python"])  # type: ignore[arg-type]
     np.random.set_state(state["numpy"])  # type: ignore[arg-type]
-    torch.set_rng_state(state["torch"])  # type: ignore[arg-type]
+    torch.set_rng_state(state["torch"].cpu())  # type: ignore[arg-type]
     cuda_state = state.get("cuda")
     if cuda_state and torch.cuda.is_available():
-        torch.cuda.set_rng_state_all(cuda_state)  # type: ignore[arg-type]
+        torch.cuda.set_rng_state_all([s.cpu() for s in cuda_state])  # type: ignore[arg-type]
 
 
 class CheckpointStore:

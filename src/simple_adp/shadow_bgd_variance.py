@@ -218,7 +218,7 @@ class ShadowBGDVariance:
                 raise ValueError("invalid BGD shadow sampler RNG state")
             try:
                 gen = torch.Generator(device=device)
-                gen.set_state(rng)
+                gen.set_state(rng.cpu())
             except (RuntimeError, ValueError, TypeError) as exc:
                 raise ValueError("invalid BGD shadow sampler RNG state") from exc
             generators[device] = gen
